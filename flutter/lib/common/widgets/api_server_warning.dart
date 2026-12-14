@@ -12,12 +12,9 @@ String _resolveApiServer({required String api, required String custom}) {
   return response['url'] as String;
 }
 
-bool shouldWarnApiServer(String? apiServer) {
-  final uri = Uri.tryParse(apiServer?.trim() ?? '');
-  if (uri == null || uri.host.isEmpty || uri.scheme != 'http') {
-    return false;
-  }
-  return !const {'localhost', '127.0.0.1', '::1'}.contains(uri.host);
+bool shouldWarnApiServer(String? _) {
+  // 定制：自建 hbbs 的 API 仅提供明文 HTTP，关闭上游的「未加密 HTTP」警告。
+  return false;
 }
 
 class ApiServerWarning extends StatelessWidget {
